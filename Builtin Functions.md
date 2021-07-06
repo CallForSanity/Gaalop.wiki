@@ -2,11 +2,11 @@ GAALOP comes with some builtin functions.
 
 | Name | Arguments | Description |
 | - | - | - |
-| coefficient | multivector *source*,<br>multivector *extract* | Copies the component of *source*, which is defined by the multivector *blade*, to the scalar component of the destination multivector
+| coefficient | multivector *source*,<br>multivector *extract* | Copies the component of *source*, which is defined by the multivector *extract*, to the scalar component of the destination multivector
 
 
 # coefficient
-Copies the component of *source*, which is defined by the multivector *blade*, to the scalar component of the destination multivector.
+Copies the component of *source*, which is defined by the multivector *extract*, to the scalar component of the destination multivector.
 ## Examples
 ```gaalopscript
 m      = e1 + 2*e2 + 3*e1^e2;
