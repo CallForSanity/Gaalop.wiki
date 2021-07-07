@@ -1,0 +1,1 @@
+![Gaalop Structure](https://raw.githubusercontent.com/wiki/CallForSanity/Gaalop/GaalopStructure.png)
