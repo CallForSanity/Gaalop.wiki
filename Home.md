@@ -1,10 +1,10 @@
 Welcome to the Gaalop wiki!
 
 ## Installation
-[Compiling GAALOP](Compiling%20GAALOP.md)
+[Compiling GAALOP](wiki/Compiling-GAALOP)
 
 ## Using GAALOP
-[Buitin Functions](Builtin%20Functions.md)
+[Buitin Functions](wiki/Builtin-Functions)
 
 ## GAALOP architecture
-[Structure of GAALOP](GAALOP-Structure.md)
+[Structure of GAALOP](wiki/GAALOP-Structure)
