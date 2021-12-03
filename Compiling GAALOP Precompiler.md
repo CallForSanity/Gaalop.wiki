@@ -47,3 +47,6 @@ You can now adjust variables, which are used on the invocation of GAALOP when co
 Click Generate and navigate to build directory. You can now build your solution (how to build depends on your build chain. For makefiles, go to the shell and type `make`). The GAALOP compiler is invoked and the executable is created.
 
 *Note (for people new to CMake): For source changes in source directory, simply build project again, you don't have to configure with CMake again. Exception: If you change the CMakeLists.txt, then you might want to first Configure and Generate again and then build your project.*
+
+# Further documents
+[GPC-Manual.pdf](http://www.gaalop.de/wp-content/uploads/GPC_Manual.pdf)
