@@ -15,7 +15,7 @@ This states, that from output multivector m, only the blades {blade 1}, ... ,{bl
 Following example will restrict output of p to the blades e1 and e2^e0. Although there are other components of p that are non-zero, they are not computed because the user is only interested in multivector components e1 and e2^e0.
 
 ```
-//#pragma output {p} e1 e2^e0<br>
+//#pragma output {p} e1 e2^e0
 ?p = createPoint(1,2,3);
 ```
 
@@ -28,7 +28,7 @@ The purpose of this pragma is to enhance optimization of generated code.
 
 ### Syntax
 ```
-//#pragma onlyEvaluate {c}<br>
+//#pragma onlyEvaluate {c}
 c = a + b;
 ```
 
@@ -42,24 +42,24 @@ This states the multivector c as an intermediate variable, for which **only thos
 Let us compute in algebra *cra* the centre of a circle, which is given by three points:
 
 ```
-P1 = createPoint(x1,y1);<br>
-P2 = createPoint(x2,y2);<br>
-P3 = createPoint(x3,y3);<br>
-?c = *(P1^P2^P3);<br>
-?m = c*einf*c;<br>
+P1 = createPoint(x1,y1);
+P2 = createPoint(x2,y2);
+P3 = createPoint(x3,y3);
+?c = *(P1^P2^P3);
+?m = c*einf*c;
 ```
 
 Optimizing this code using GAALOP with Maxima yields (Code is abbreviated):
 ```
 void CircleOfThreePoints(float x1, float x2, float x3, float y1, float y2, float y3, float c[16], float m[16]) {
-	c[1] = ...; // e1<br>
-	c[2] = ...; // e2<br>
-	c[3] = (x1 / 2.0 * y2 - x2 / 2.0 * y1) * y3 * y3 + ((-(x1 / 2.0 * y2 * y2)) + x2 / 2.0 * y1 * y1 - x1 / 2.0 * x2 * x2 + (x1 * x1) / 2.0 * x2) * y3 + x3 / 2.0 * y1 * y2 * y2 + ((-(x3 / 2.0 * y1 * y1)) + x1 / 2.0 * x3 * x3 - (x1 * x1) / 2.0 * x3) * y2 + ((x2 * x2) / 2.0 * x3 - x2 / 2.0 * x3 * x3) * y1; // einf<br>
-	c[4] = ...; // e0<br>
-	m[1] = (-(2.0 * c[1] * c[4])); // e1<br>
-	m[2] = (-(2.0 * c[2] * c[4])); // e2<br>
-	m[3] = (-(c[2] * c[2])) - c[1] * c[1]; // einf<br>
-	m[4] = (-(2.0 * c[4] * c[4])); // e0<br>
+	c[1] = ...; // e1
+	c[2] = ...; // e2
+	c[3] = (x1 / 2.0 * y2 - x2 / 2.0 * y1) * y3 * y3 + ((-(x1 / 2.0 * y2 * y2)) + x2 / 2.0 * y1 * y1 - x1 / 2.0 * x2 * x2 + (x1 * x1) / 2.0 * x2) * y3 + x3 / 2.0 * y1 * y2 * y2 + ((-(x3 / 2.0 * y1 * y1)) + x1 / 2.0 * x3 * x3 - (x1 * x1) / 2.0 * x3) * y2 + ((x2 * x2) / 2.0 * x3 - x2 / 2.0 * x3 * x3) * y1; // einf
+	c[4] = ...; // e0
+	m[1] = (-(2.0 * c[1] * c[4])); // e1
+	m[2] = (-(2.0 * c[2] * c[4])); // e2
+	m[3] = (-(c[2] * c[2])) - c[1] * c[1]; // einf
+	m[4] = (-(2.0 * c[4] * c[4])); // e0
 }
 ```
 
@@ -68,11 +68,11 @@ We can see that 4 components of c and 4 components of m are computed. But we als
 We now exchange the question marks on line 4 with an exclamation mark:
 
 ```
-P1 = createPoint(x1,y1);<br>
-P2 = createPoint(x2,y2);<br>
-P3 = createPoint(x3,y3);<br>
-!c = *(P1^P2^P3);<br>
-?m = c*einf*c;<br>
+P1 = createPoint(x1,y1);
+P2 = createPoint(x2,y2);
+P3 = createPoint(x3,y3);
+!c = *(P1^P2^P3);
+?m = c*einf*c;
 ```
 
 Optimizing this code using GAALOP with Maxima yields (Code is abbreviated again):
@@ -80,13 +80,13 @@ Optimizing this code using GAALOP with Maxima yields (Code is abbreviated again)
 ```
 void CircleOfThreePoints(float x1, float x2, float x3, float y1, float y2, float y3, float m[16]) {
 	float c[16] = { 0.0 };
-	c[1] = ...; // e1<br>
-	c[2] = ...; // e2<br>
-	c[4] = ...; // e0<br>
-	m[1] = (-(2.0 * c[1] * c[4])); // e1<br>
-	m[2] = (-(2.0 * c[2] * c[4])); // e2<br>
-	m[3] = (-(c[2] * c[2])) - c[1] * c[1]; // einf<br>
-	m[4] = (-(2.0 * c[4] * c[4])); // e0<br>
+	c[1] = ...; // e1
+	c[2] = ...; // e2
+	c[4] = ...; // e0
+	m[1] = (-(2.0 * c[1] * c[4])); // e1
+	m[2] = (-(2.0 * c[2] * c[4])); // e2
+	m[3] = (-(c[2] * c[2])) - c[1] * c[1]; // einf
+	m[4] = (-(2.0 * c[4] * c[4])); // e0
 }
 ```
 
@@ -109,49 +109,49 @@ This pragma allows the fixation of the order of the input variables and output v
 Consider the following code to compute a circle from a centre point and radius in algebra cga:
 
 ```
-?P = createPoint(x,y,z);<br>
-?S = P - 0.5*r*r*einf;<br>
+?P = createPoint(x,y,z);
+?S = P - 0.5*r*r*einf;
 ```
 
 Optimized C/C++ Code by GAALOP:
 
 ```
-void order(float r, float x, float y, float z, float P[32], float S[32]) {<br>
-	P[1] = x; // e1<br>
-	P[2] = y; // e2<br>
-	P[3] = z; // e3<br>
-	P[4] = (z * z) / 2.0 + (y * y) / 2.0 + (x * x) / 2.0; // einf<br>
-	P[5] = 1.0; // e0<br>
-	S[1] = P[1]; // e1<br>
-	S[2] = P[2]; // e2<br>
-	S[3] = P[3]; // e3<br>
-	S[4] = P[4] - (r * r) / 2.0; // einf<br>
-	S[5] = 1.0; // e0<br>
+void order(float r, float x, float y, float z, float P[32], float S[32]) {
+	P[1] = x; // e1
+	P[2] = y; // e2
+	P[3] = z; // e3
+	P[4] = (z * z) / 2.0 + (y * y) / 2.0 + (x * x) / 2.0; // einf
+	P[5] = 1.0; // e0
+	S[1] = P[1]; // e1
+	S[2] = P[2]; // e2
+	S[3] = P[3]; // e3
+	S[4] = P[4] - (r * r) / 2.0; // einf
+	S[5] = 1.0; // e0
 }
 ```
 
 Now we want to define the centre point coordinates before radius in calling the function. Also we want to have the output array S before P. We use the pragma in2out:
 
 ```
-//#pragma in2out x,y,z,r -> S,P<br>
-?P = createPoint(x,y,z);<br>
-?S = P - 0.5*r*r*einf;<br>
+//#pragma in2out x,y,z,r -> S,P
+?P = createPoint(x,y,z);
+?S = P - 0.5*r*r*einf;
 ```
 
 Now the optimized C/C++ Code by GAALOP is:
 
 ```
-void order(float x, float y, float z, float r, float S[32], float P[32]) {<br>
-	P[1] = x; // e1<br>
-	P[2] = y; // e2<br>
-	P[3] = z; // e3<br>
-	P[4] = (z * z) / 2.0 + (y * y) / 2.0 + (x * x) / 2.0; // einf<br>
-	P[5] = 1.0; // e0<br>
-	S[1] = P[1]; // e1<br>
-	S[2] = P[2]; // e2<br>
-	S[3] = P[3]; // e3<br>
-	S[4] = P[4] - (r * r) / 2.0; // einf<br>
-	S[5] = 1.0; // e0<br>
+void order(float x, float y, float z, float r, float S[32], float P[32]) {
+	P[1] = x; // e1
+	P[2] = y; // e2
+	P[3] = z; // e3
+	P[4] = (z * z) / 2.0 + (y * y) / 2.0 + (x * x) / 2.0; // einf
+	P[5] = 1.0; // e0
+	S[1] = P[1]; // e1
+	S[2] = P[2]; // e2
+	S[3] = P[3]; // e3
+	S[4] = P[4] - (r * r) / 2.0; // einf
+	S[5] = 1.0; // e0
 }
 ```
 
@@ -169,11 +169,11 @@ This defines, that the scalar variable *t* lives in interval [min,max].
 Following code example in *cga* algebra draws a blue point *p1*, which can be moved three units in x-direction, and 1 unit in y-direction.
 
 ```
-?p1 = createPoint(x,y,0);<br>
-:Blue;<br>
-:p1;<br>
-//#pragma 0 <= x <= 3<br>
-//#pragma 1 <= y <= 2<br>
+?p1 = createPoint(x,y,0);
+:Blue;
+:p1;
+//#pragma 0 <= x <= 3
+//#pragma 1 <= y <= 2
 ```
 
 ### Note
@@ -189,16 +189,16 @@ Draws line segments from 2 points given as multivectors. The colour of each segm
 Following code example in *cga* algebra draws two line segments: *p1-p2* and *p2-p3*
 
 ```
-?p1 = createPoint(0,0,0);<br>
-?p2 = createPoint(1,1,0);<br>
-?p3 = createPoint(0.5,0.5,1.5);<br>
-<br>
-:Blue;<br>
-:p1;<br>
-:p2;<br>
-:Green;<br>
-:p3;<br>
-<br>
+?p1 = createPoint(0,0,0);
+?p2 = createPoint(1,1,0);
+?p3 = createPoint(0.5,0.5,1.5);
+
+:Blue;
+:p1;
+:p2;
+:Green;
+:p3;
+
 //#pragma segments p1 p2, p2 p3
 ```
 
@@ -215,19 +215,19 @@ Draws triangles from 3 points given as multivectors. The colour of each triangle
 Following code example in *cga* algebra draws a tetrahedron.
 
 ```
-?p1 = createPoint(0,0,0);<br>
-?p2 = createPoint(1,0,0);<br>
-?p3 = createPoint(0.5,1,0);<br>
-?p4 = createPoint(0.5,0.5,1.5);<br>
-<br>
-:Blue;<br>
-:p1;<br>
-:p2;<br>
-:p3;<br>
+?p1 = createPoint(0,0,0);
+?p2 = createPoint(1,0,0);
+?p3 = createPoint(0.5,1,0);
+?p4 = createPoint(0.5,0.5,1.5);
 
-:Green;<br>
-:p4;<br>
-<br>
+:Blue;
+:p1;
+:p2;
+:p3;
+
+:Green;
+:p4;
+
 //#pragma triangles p1 p2 p3, p4 p1 p2, p4 p1 p3, p4 p2 p3
 ```
 
