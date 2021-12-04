@@ -1,13 +1,23 @@
 # Code generator pragmas
 
 ## Pragma output
-TODO
+This pragma defines the set of multivector components, that should be computed in output.
+Restricting the components of an output multivector may lead to good optimizations because of the fact, that computations can be omitted.
 
 ### Syntax
-TODO
+<code>
+//#pragma output {m} {blade 1} {blade 2} ... {blade n} 
+</code>
+
+This states, that from output multivector m, only the blades {blade 1}, ... ,{blade n} will be computed, the other blades are omitted (in some programming language they are 0).
 
 ### Example
-TODO
+Following example will restrict output of p to the blades e1 and e2^e0. Although there are other components of p that are non-zero, they are not computed because the user is only interestd in multivector components e1 and e2^e0.
+
+<code>
+//#pragma output {p} e1 e2^e0<br>
+?p = createPoint(1,2,3);
+</code>
 
 ## Pragma onlyEvaluate
 This pragma defines a variable as an intermediate variable, which is not in the output set. Therefore **only those** multivector components are computed, which are required for further computations. In contast, question mark "*?*" computes **all** multivector components (because the multivector is in the output set).
@@ -18,7 +28,7 @@ The purpose of this pragma is to enhance optimization of generated code.
 
 ### Syntax
 <code>
-//#pragma onlyEvaluate c<br>
+//#pragma onlyEvaluate {c}<br>
 c = a + b;
 </code>
 
@@ -39,6 +49,15 @@ Setting an exclamation mark on each line makes the right-hand sides of the assig
 In order to generate highly-optimized code, the user must develop an experience for choosing the right positions of exclamation marks "*!*". A good place to set the first exclamation marks are variables, which are used multiple times later in the GAALOPScript.
 
 ## Pragma in2out
+
+### Syntax
+<code>
+TODO
+</code>
+
+This states, TODO
+
+### Example
 TODO
 
 # Graphical output pragmas
@@ -47,7 +66,7 @@ TODO
 Defines the range of a input scalar variable. This range is used to set the slider interval in Ganja.js visualization.
 
 ### Syntax
-`//#pragma min <= t <= max`
+`//#pragma {min} <= {t} <= {max}`
 
 This defines, that the scalar variable *t* lives in interval [min,max].
 
