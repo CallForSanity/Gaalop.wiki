@@ -12,7 +12,7 @@ Restricting the components of an output multivector may lead to good optimizatio
 This states, that from output multivector m, only the blades {blade 1}, ... ,{blade n} will be computed, the other blades are omitted (in some programming language they are 0).
 
 ### Example
-Following example will restrict output of p to the blades e1 and e2^e0. Although there are other components of p that are non-zero, they are not computed because the user is only interestd in multivector components e1 and e2^e0.
+Following example will restrict output of p to the blades e1 and e2^e0. Although there are other components of p that are non-zero, they are not computed because the user is only interested in multivector components e1 and e2^e0.
 
 <code>
 //#pragma output {p} e1 e2^e0<br>
@@ -20,7 +20,7 @@ Following example will restrict output of p to the blades e1 and e2^e0. Although
 </code>
 
 ## Pragma onlyEvaluate
-This pragma defines a variable as an intermediate variable, which is not in the output set. Therefore **only those** multivector components are computed, which are required for further computations. In contast, question mark "*?*" computes **all** multivector components (because the multivector is in the output set).
+This pragma defines a variable as an intermediate variable, which is not in the output set. Therefore **only those** multivector components are computed, which are required for further computations. In contrast, question mark "*?*" computes **all** multivector components (because the multivector is in the output set).
 
 The pragma can also be abbreviated with the exclamation mark "*!*" before destination variable in an assignment instead of using the pragma *onlyEvaluate*.
 
@@ -39,7 +39,7 @@ or more simple and shorter
 This states the multivector c as an intermediate variable, for which **only those** multivector components are computed that are required for further computations.
 
 ### Example
-Let us compute in algebra *cra* the center of a circle, which is given by three points:
+Let us compute in algebra *cra* the centre of a circle, which is given by three points:
 
 <code>
 P1 = createPoint(x1,y1);<br>
@@ -63,7 +63,7 @@ void CircleOfThreePoints(float x1, float x2, float x3, float y1, float y2, float
 }
 </code>
 
-We can see that 4 components of c and 4 components of m are computed. But we also see, that c[3] is not used to compute *m*, our main interesting center point. c[3] is a relatively long equation, and we compute it, but we do not need it.
+We can see that 4 components of c and 4 components of m are computed. But we also see, that c[3] is not used to compute *m*, our main interesting centre point. c[3] is a relatively long equation, and we compute it, but we do not need it.
 
 We now exchange the question marks on line 4 with an exclamation mark:
 
@@ -106,7 +106,7 @@ This pragma allows the fixation of the order of the input variables and output v
 `//#pragma in2out {in 1} {in 2} {in m} -> {out 1} {out 2} {out n}` 
 
 ### Example
-Consider the following code to compute a circle from a center point and radius in algebra cga:
+Consider the following code to compute a circle from a centre point and radius in algebra cga:
 
 <code>
 ?P = createPoint(x,y,z);<br>
@@ -130,7 +130,7 @@ void order(float r, float x, float y, float z, float P[32], float S[32]) {<br>
 }
 </code>
 
-Now we want to define the center point coordinates before radius in calling the function. Also we want to have the output array S before P. We use the pragma in2out:
+Now we want to define the centre point coordinates before radius in calling the function. Also we want to have the output array S before P. We use the pragma in2out:
 
 <code>
 //#pragma in2out x,y,z,r -> S,P<br>
@@ -180,7 +180,7 @@ Following code example in *cga* algebra draws a blue point *p1*, which can be mo
 This pragma only works when using Ganja Code Generator.
 
 ## Pragma segments
-Draws line segments from 2 points given as multivectors. The color of each segment (spanned by the 2 multivectors Ax Bx) is equal to its first point, respectively.
+Draws line segments from 2 points given as multivectors. The colour of each segment (spanned by the 2 multivectors Ax Bx) is equal to its first point, respectively.
 
 ### Syntax
 `//#pragma segments A1 B1, A2 B2, ... , An Bn`
@@ -206,7 +206,7 @@ Following code example in *cga* algebra draws two line segments: *p1-p2* and *p2
 This pragma only works when using Ganja Code Generator.
 
 ## Pragma triangles
-Draws triangles from 3 points given as multivectors. The color of each triangle (spanned by the 3 multivectors Ax Bx Cx) is equal to its first point, respectively.
+Draws triangles from 3 points given as multivectors. The colour of each triangle (spanned by the 3 multivectors Ax Bx Cx) is equal to its first point, respectively.
 
 ### Syntax
 `//#pragma triangles A1 B1 C1, A2 B2 C2, ... , An Bn Cn`
