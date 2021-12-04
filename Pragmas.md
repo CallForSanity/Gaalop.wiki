@@ -39,26 +39,121 @@ or more simple and shorter
 This states the multivector c as an intermediate variable, for which **only those** multivector components are computed that are required for further computations.
 
 ### Example
-TODO
+Let us compute in algebra *cra* the center of a circle, which is given by three points:
+
+<code>
+P1 = createPoint(x1,y1);<br>
+P2 = createPoint(x2,y2);<br>
+P3 = createPoint(x3,y3);<br>
+?c = *(P1^P2^P3);<br>
+?m = c*einf*c;<br>
+</code>
+
+Optimizing this code using GAALOP with Maxima yields (Code is abbreviated):
+<code>
+void CircleOfThreePoints(float x1, float x2, float x3, float y1, float y2, float y3, float c[16], float m[16]) {
+	c[1] = ...; // e1<br>
+	c[2] = ...; // e2<br>
+	c[3] = (x1 / 2.0 * y2 - x2 / 2.0 * y1) * y3 * y3 + ((-(x1 / 2.0 * y2 * y2)) + x2 / 2.0 * y1 * y1 - x1 / 2.0 * x2 * x2 + (x1 * x1) / 2.0 * x2) * y3 + x3 / 2.0 * y1 * y2 * y2 + ((-(x3 / 2.0 * y1 * y1)) + x1 / 2.0 * x3 * x3 - (x1 * x1) / 2.0 * x3) * y2 + ((x2 * x2) / 2.0 * x3 - x2 / 2.0 * x3 * x3) * y1; // einf<br>
+	c[4] = ...; // e0<br>
+	m[1] = (-(2.0 * c[1] * c[4])); // e1<br>
+	m[2] = (-(2.0 * c[2] * c[4])); // e2<br>
+	m[3] = (-(c[2] * c[2])) - c[1] * c[1]; // einf<br>
+	m[4] = (-(2.0 * c[4] * c[4])); // e0<br>
+}
+</code>
+
+We can see that 4 components of c and 4 components of m are computed. But we also see, that c[3] is not used to compute *m*, our main interesting center point. c[3] is a relatively long equation, and we compute it, but we do not need it.
+
+We now exchange the question marks on line 4 with an exclamation mark:
+
+<code>
+P1 = createPoint(x1,y1);<br>
+P2 = createPoint(x2,y2);<br>
+P3 = createPoint(x3,y3);<br>
+!c = *(P1^P2^P3);<br>
+?m = c*einf*c;<br>
+</code>
+
+Optimizing this code using GAALOP with Maxima yields (Code is abbreviated again):
+
+<code>
+void CircleOfThreePoints(float x1, float x2, float x3, float y1, float y2, float y3, float m[16]) {
+	float c[16] = { 0.0 };
+	c[1] = ...; // e1<br>
+	c[2] = ...; // e2<br>
+	c[4] = ...; // e0<br>
+	m[1] = (-(2.0 * c[1] * c[4])); // e1<br>
+	m[2] = (-(2.0 * c[2] * c[4])); // e2<br>
+	m[3] = (-(c[2] * c[2])) - c[1] * c[1]; // einf<br>
+	m[4] = (-(2.0 * c[4] * c[4])); // e0<br>
+}
+</code>
+
+The c[3] component disappears and the code is optimized, by simply exchanging a question mark with an exclamation mark. This minimalistic example already shows the big potential of the exclamation marks in order to get performant code.
 
 ### Keep in mind
 While choosing the right multivectors to be marked with question marks "*?*" is relatively simple (all multivectors that should be in the output set, must be marked with a question mark, and vice versa), choosing the right amount and positions of the exclamation marks "*!*" is non-trivial and will result in more or less optimized code.
 
-Setting an exclamation mark on each line makes the right-hand sides of the assignments shorter and avoids duplicate computations, but also will avoid summarizing and precomputing mathematical expressions by optimization. In contrast, setting no exclamation marks allows summarizing and precomputing mathematical expressions by optimization, but will make the right-hand sides of the assignments longer.
+Setting an exclamation mark on each line makes the right-hand sides of the assignments shorter and avoids duplicate computations, but also will avoid summarizing and precomputing mathematical expressions by optimization. In contrast, setting no exclamation marks allows summarizing and precomputing mathematical expressions by optimization, but will make the right-hand sides of the assignments longer. Remove for example the exclamation mark from last code example and you will see the long expressions.
 
 In order to generate highly-optimized code, the user must develop an experience for choosing the right positions of exclamation marks "*!*". A good place to set the first exclamation marks are variables, which are used multiple times later in the GAALOPScript.
 
 ## Pragma in2out
+This pragma allows the fixation of the order of the input variables and output variables. GAALOP's default ordering of the input and output variables is the lexicographical order.
 
 ### Syntax
-<code>
-TODO
-</code>
-
-This states, TODO
+`//#pragma in2out {in 1} {in 2} {in m} -> {out 1} {out 2} {out n}` 
 
 ### Example
-TODO
+Consider the following code to compute a circle from a center point and radius in algebra cga:
+
+<code>
+?P = createPoint(x,y,z);<br>
+?S = P - 0.5*r*r*einf;<br>
+</code>
+
+Optimized C/C++ Code by GAALOP:
+
+<code>
+void order(float r, float x, float y, float z, float P[32], float S[32]) {<br>
+	P[1] = x; // e1<br>
+	P[2] = y; // e2<br>
+	P[3] = z; // e3<br>
+	P[4] = (z * z) / 2.0 + (y * y) / 2.0 + (x * x) / 2.0; // einf<br>
+	P[5] = 1.0; // e0<br>
+	S[1] = P[1]; // e1<br>
+	S[2] = P[2]; // e2<br>
+	S[3] = P[3]; // e3<br>
+	S[4] = P[4] - (r * r) / 2.0; // einf<br>
+	S[5] = 1.0; // e0<br>
+}
+</code>
+
+Now we want to define the center point coordinates before radius in calling the function. Also we want to have the output array S before P. We use the pragma in2out:
+
+<code>
+//#pragma in2out x,y,z,r -> S,P<br>
+?P = createPoint(x,y,z);<br>
+?S = P - 0.5*r*r*einf;<br>
+</code>
+
+Now the optimized C/C++ Code by GAALOP is:
+
+<code>
+void order(float x, float y, float z, float r, float S[32], float P[32]) {<br>
+	P[1] = x; // e1<br>
+	P[2] = y; // e2<br>
+	P[3] = z; // e3<br>
+	P[4] = (z * z) / 2.0 + (y * y) / 2.0 + (x * x) / 2.0; // einf<br>
+	P[5] = 1.0; // e0<br>
+	S[1] = P[1]; // e1<br>
+	S[2] = P[2]; // e2<br>
+	S[3] = P[3]; // e3<br>
+	S[4] = P[4] - (r * r) / 2.0; // einf<br>
+	S[5] = 1.0; // e0<br>
+}
+</code>
 
 # Graphical output pragmas
 
@@ -138,3 +233,4 @@ Following code example in *cga* algebra draws a tetrahedron.
 
 ### Notes
 This pragma only works when using Ganja Code Generator.
+
