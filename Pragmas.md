@@ -161,7 +161,7 @@ void order(float x, float y, float z, float r, float S[32], float P[32]) {
 Defines the range of a input scalar variable. This range is used to set the slider interval in Ganja.js visualization.
 
 ### Syntax
-`//#pragma {min} <= {t} <= {max}`
+`//#pragma range {min} <= {t} <= {max}`
 
 This defines, that the scalar variable *t* lives in interval [min,max].
 
@@ -172,8 +172,8 @@ Following code example in *cga* algebra draws a blue point *p1*, which can be mo
 ?p1 = createPoint(x,y,0);
 :Blue;
 :p1;
-//#pragma 0 <= x <= 3
-//#pragma 1 <= y <= 2
+//#pragma range 0 <= x <= 3
+//#pragma range 1 <= y <= 2
 ```
 
 ### Note
