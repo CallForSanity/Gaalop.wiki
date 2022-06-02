@@ -15,7 +15,7 @@ Press *Generate* button and navigate to the build directory. Now you can build y
 
 **IMPORTANT NOTE: Currently, after first successful make of project, display the CMake GUI again and press again *Configure* and then *Generate*. This is required to collect all GAALOP jars and will be fixed in future. Again, run  `make` again in the build directory.**
 
-Navigate to build directory again and install the package (using make, you can use the shell command `make install`). After installation, the GAALOP precompiler library is located in the directory which was selected in *CMAKE_INSTALL_PREFIX* variable. This directory is also available as precompiled binaries on [GAALOP Website](www.gaalop.de).
+Navigate to build directory again and install the package (using make, you can use the shell command `make install`). After installation, the GAALOP precompiler library is located in the directory which was selected in *CMAKE_INSTALL_PREFIX* variable. This directory is also available as precompiled binaries on [GAALOP Website](https://www.gaalop.de).
 
 # Using GAALOP precompiler
 To use GAALOP precompiler in your CMake-based C/C++ project, add the files FindGPC.cmake and *run_gpc.bat.in* (Windows) or *run_gpc.sh.in* (Linux) into source directory of your project. Both files can be found in the pre-/compiled GPC library in the directory *share/cmake-2.8/Modules/* and **must** be copied to the source directory of your project.
