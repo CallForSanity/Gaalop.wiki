@@ -248,3 +248,53 @@ This pragma will normalize the next output vector, i.e. the length of the vector
 
 With normalize, the output vector will be approximately 0.7071 * e1 + 0.7071 * e2 instead of 1.0 * e1 + 1.0 * e2.
 
+## Pragma return
+This pragma allows the generated function to return an object of the given class instead of an array or tuple.
+
+### Syntax
+
+#pragma return VARIABLE typed RETURNTYPE as RETURNOBJECT
+
+* VARIABLE: The name(s) of the Gaalop variable(s) that shall be returned as object. In case of multiple variables, separate them with commas (... return line1, line2 typed ...)
+* RETURNTYPE: The return type in the method declaration. This must be stated although untyped languages do not require it.
+* RETURNOBJECT: This text will be inserted at the method's return. Components can be stated in the format &lt;component&gt;, e.g. &lt;e1&gt; or &lt;e1e2&gt;.
+
+### Example
+
+```
+#pragma return line typed Line as Line(<e1>, <e2>)
+?line = e1 + e2
+```
+
+This will generate the following code:
+
+```
+from typing import Tuple
+
+def return_line_test() -> Tuple[Line]:
+	line_e1 = 1.0
+	line_e2 = 1.0
+	
+	return Line(line_e1, line_e2);
+
+```
+
+### Note
+This pragma currently only works in C# and Python code generator. Additionally, the Checkbox "useArrays" must be disabled in language configuration.
+
+
+## Pragma insert
+This pragma will insert the text afterwards at the beginning of the generated code file. This can be very useful together with pragma return.
+
+### Example
+
+```
+#pragma insert from line import Line
+```
+
+This will add the following text at the code file beginning.
+
+```
+from line import Line
+```
+
