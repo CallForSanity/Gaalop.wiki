@@ -1,3 +1,5 @@
+Starting a line with //#pragma or #pragma allows executing compiler directives that can control various aspects of code generation and optimization.
+
 # Code generator pragmas
 
 ## Pragma output
@@ -233,4 +235,16 @@ Following code example in *cga* algebra draws a tetrahedron.
 
 ### Notes
 This pragma only works when using Ganja Code Generator.
+
+## Pragma normalize
+This pragma will normalize the next output vector, i.e. the length of the vector will be one. 
+
+### Example
+
+```
+#pragma normalize
+?output = 1.0 * e1 + 1.0 * e2
+```
+
+With normalize, the output vector will be approximately 0.7071 * e1 + 0.7071 * e2 instead of 1.0 * e1 + 1.0 * e2.
 
