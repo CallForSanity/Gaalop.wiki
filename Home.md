@@ -1,5 +1,8 @@
 Note: The wiki is in development process.
 
+## Development configuration
+- Your should use the Netbeans IDE for development. 
+
 ## Installation
 - [Compiling GAALOP](wiki/Compiling-GAALOP)
 - [Compiling GAALOP Precompiler](wiki/Compiling-GAALOP-Precompiler)
