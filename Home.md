@@ -1,5 +1,3 @@
-Welcome to the GAALOP wiki!
-
 Note: The wiki is in development process.
 
 ## Installation
